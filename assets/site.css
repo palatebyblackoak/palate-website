@@ -1980,3 +1980,36 @@
     @media (prefers-reduced-motion: reduce){
       .hero-btn:active, .pill:active, .pkg-btn:active, .clo-btn:active, .join-btn:active { transform:none !important; }
     }
+
+    /* ===================== APPLE TYPE =====================
+       Semibold headlines with tight tracking, calmer eyebrows,
+       sentence-case nav, body copy on a shorter leading. */
+    h1, h2, .pkg-title, .abt-title, .csx-title, .cse-title, .vsl-headline, .offer-headline,
+    .join-title, #cta h2, .offer-cta-h, .csx-ptitle {
+      font-weight:700; letter-spacing:-0.038em; font-feature-settings:"kern","liga"; }
+    h1 { letter-spacing:-0.045em; }
+    h2, .pkg-title, .abt-title, .csx-title, .cse-title, .join-title { line-height:1.04; }
+    h1 em, h2 em, .pkg-title em, .abt-title em, .csx-title em, .cse-title em, .join-title em, .offer-em {
+      font-weight:300; letter-spacing:-0.03em; }
+
+    /* eyebrows: smaller tracking, still quiet */
+    .mnf-eye, .pkg-eye, .abt-eye, .clo-eye, .cs-eye, .csx-eye, .tst-kicker, .s-tag, .cs-meta,
+    .cse-play-eye, .cse-chart-plat, .mnf-k, .inc-eye, .inc-gname, .offer-steps-label {
+      letter-spacing:0.16em; font-weight:600; }
+
+    /* stat numbers: bold but not black, aligned digits */
+    .rc-num, .cse-chart-hero, .cse-stat-val, .csx-stat b, .pkg-fact b, .csl-v, .cs-row-kpi-v, .abt-card b {
+      font-weight:700; font-variant-numeric:tabular-nums; }
+
+    /* nav: Apple-style sentence case */
+    .nav-links a { text-transform:none; letter-spacing:-0.005em; font-size:0.86rem; font-weight:500; }
+    @media(max-width:960px){
+      .nav-links a { font-size:1.75rem; font-weight:600; letter-spacing:-0.025em; text-transform:none; }
+    }
+
+    /* body copy: shorter leading, nicer line breaks */
+    .mnf-t, .abt-lede, .pkg-lede, .cse-lede, .csx-sub, .plan-sub, .offer-sub, .clo-body,
+    .join-body, .hero-sub, .faq-item p, .offer-card-body, .svc p, .ps p, .rc-desc, .cse-step-b, .tc-bio {
+      line-height:1.55; text-wrap:pretty; letter-spacing:-0.006em; }
+    p { text-wrap:pretty; }
+    .faq-item summary { font-weight:600; letter-spacing:-0.018em; }
