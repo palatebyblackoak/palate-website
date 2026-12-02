@@ -1904,3 +1904,79 @@
         { opacity:1 !important; transform:none !important; transition:none !important; }
       #scrollbar { display:none; }
     }
+
+    /* ===================== APPLE FINISH =====================
+       Capsule buttons, continuous-curve (squircle) corners on photos and cards,
+       frosted nav, a soft press on tap. Browsers without corner-shape keep plain
+       rounded corners. */
+    :root { --r-sm:14px; --r-md:22px; --r-lg:30px;
+      --spring:cubic-bezier(.32,.72,0,1); }
+    html { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+
+    /* buttons: capsules, lighter weight, a press instead of a lift */
+    .pill, .hero-btn, .pkg-btn, .clo-btn, .join-btn, .offer-btn, .svc-end-btn {
+      border-radius:980px !important; font-weight:500;
+      transition:transform .35s var(--spring), background .25s, box-shadow .35s var(--spring), opacity .25s; }
+    .pill .pt { font-weight:500; }
+    .hero-btn, .pill, .pkg-btn, .join-btn { padding-left:2.1rem; padding-right:2.1rem; }
+    .hero-btn:hover, .pill:hover, .pkg-btn:hover {
+      transform:none; box-shadow:0 8px 22px -10px rgba(31,46,255,0.55); }
+    .clo-btn:hover, .join-btn:hover { transform:none; }
+    .hero-btn:active, .pill:active, .pkg-btn:active, .clo-btn:active, .join-btn:active,
+    .offer-btn:active, .svc-end-btn:active, .tst-btn:active, .svc-btn:active,
+    .csl-card:active, .deck-tab:active { transform:scale(0.97) !important; transition-duration:.12s; }
+    .hero-btn::after, .clo-btn::after { background:linear-gradient(100deg, transparent, rgba(255,255,255,0.22), transparent); }
+    .offer-btn { text-transform:none; letter-spacing:-0.01em; font-size:0.95rem; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-offset:3px; border-radius:980px; }
+
+    /* frosted nav bar */
+    nav.scrolled { background:rgba(245,242,234,0.72);
+      backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+      border-bottom:0; box-shadow:0 0.5px 0 rgba(18,18,18,0.12); }
+
+    /* photos: soft squircle frames with a hairline edge */
+    .deck-item, .tc-photo, .abt-media, .csl-card, .svc-card, .vsl-embed {
+      border-radius:var(--r-md) !important; isolation:isolate; }
+    .abt-media { border-radius:var(--r-lg) !important; }
+    .deck-item::after, .tc-photo::after, .abt-media::after { border-radius:inherit; }
+    .deck-item, .tc-photo { position:relative; }
+    .deck-item::before, .tc-photo::before { content:''; position:absolute; inset:0; z-index:3; border-radius:inherit;
+      pointer-events:none; box-shadow:inset 0 0 0 1px rgba(18,18,18,0.06); }
+    .tc-photo { border:0; }
+    /* once revealed, the clip steps outside the frame so the squircle and hover shadow show in full */
+    .clip.in { clip-path:inset(-80px -80px -80px -80px round 0px); }
+    .clip { clip-path:inset(14% 10% 14% 10% round var(--r-lg)); }
+    @media(min-width:961px){
+      .deck { gap:1.1rem; }
+      .deck:hover .deck-item:not(:hover) { opacity:0.55; }
+      .deck-item { transition:opacity .45s ease, transform .6s var(--spring), box-shadow .6s var(--spring); }
+      .deck-item:hover { box-shadow:0 24px 50px -24px rgba(18,18,18,0.45); }
+    }
+    @media(max-width:960px){ .deck-item, .csl-card, .svc-card { border-radius:var(--r-md) !important; } }
+
+    /* cards and panels */
+    .offer-card, .sol-box, .res-grid, .svc-grid, .proc-grid, .tst-card, .cta-channel, .offer-cta, .pkg-bonus {
+      border-radius:var(--r-md) !important; }
+    .tst-card { border-color:transparent; background:var(--bg-2);
+      box-shadow:0 1px 2px rgba(18,18,18,0.04), 0 12px 32px -20px rgba(18,18,18,0.22); }
+    .tst-card:hover { border-color:transparent; transform:translateY(-3px);
+      box-shadow:0 1px 2px rgba(18,18,18,0.05), 0 22px 44px -22px rgba(18,18,18,0.32); }
+    .tst-modal-card { border-radius:var(--r-lg); }
+    .abt-card { border-radius:var(--r-sm); }
+    .csl-card:hover { transform:translateY(-4px); }
+    .cs-row::before { border-radius:var(--r-sm); }
+    .lang-sw, .deck-tabs { backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+
+    /* true continuous corners where the browser supports them (Chrome, Opera, Edge) */
+    @supports (corner-shape: squircle) {
+      .pill, .hero-btn, .pkg-btn, .clo-btn, .join-btn, .offer-btn, .svc-end-btn { corner-shape:round; }
+      .deck-item, .tc-photo, .csl-card, .svc-card, .vsl-embed, .offer-card, .sol-box, .res-grid, .svc-grid,
+      .proc-grid, .tst-card, .cta-channel, .offer-cta, .pkg-bonus, .tst-modal-card {
+        corner-shape:squircle; border-radius:34px !important; }
+      .abt-media { corner-shape:squircle; border-radius:46px !important; }
+      .abt-card { corner-shape:squircle; border-radius:22px; }
+      .deck-item::before, .tc-photo::before, .abt-media::after { corner-shape:squircle; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .hero-btn:active, .pill:active, .pkg-btn:active, .clo-btn:active, .join-btn:active { transform:none !important; }
+    }
