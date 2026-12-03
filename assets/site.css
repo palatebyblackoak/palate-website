@@ -1704,6 +1704,7 @@
       .pkg-fact { align-items:center; text-align:center; padding:0.9rem 0.2rem !important; border:0 !important; gap:0.3rem; }
       .pkg-fact + .pkg-fact { border-left:1px solid rgba(31,46,255,0.12) !important; }
       .pkg-fact b { font-size:1.7rem !important; }
+      .pkg-fact b:not([data-pc]) { font-size:1.15rem !important; line-height:1.5; }
       .pkg-fact span { font-size:0.5rem; letter-spacing:0.12em; line-height:1.35; }
     }
     /* PROGRAM, PHONE + TABLET: the included checklist fills itself in */
