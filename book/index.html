@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Book a session | Palate</title>
+  <!-- ================================================================
+       BOOKING LINK: the one place to set it.
+       Every "book" and "get started" button on the site (English page,
+       Spanish page and every guide) links to /book/, which forwards here.
+       To send every booking button somewhere else, change the URL on the next line.
+       ================================================================ -->
+  <meta http-equiv="refresh" content="0; url=https://calendly.com/palatemarketing/strategy-session" />
+</head>
+<body style="font-family:system-ui,sans-serif;padding:3rem;text-align:center">
+  <p>Taking you to our booking page&hellip;</p>
+  <p><a id="go" href="/">Continue</a></p>
+  <script>
+    // reads the link from the meta tag above, so the URL lives in one place
+    var u = document.querySelector('meta[http-equiv="refresh"]').content.split("url=")[1];
+    document.getElementById("go").href = u;
+  </script>
+</body>
+</html>
