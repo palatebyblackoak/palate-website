@@ -41,6 +41,8 @@ parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>)",
 out = []
 for part in parts:
     if re.match(r"<(script|style|svg)\b", part, re.I):
+        if part[:4].lower() == "<svg":  # translate ring/label text drawn inside an svg
+            part = re.sub(r"(<textPath\b[^>]*>)([^<]+)(</textPath>)", lambda m: m.group(1) + esc_text(tr(m.group(2)) or m.group(2)) + m.group(3), part)
         out.append(part); continue
     # text between tags
     def text_sub(m):

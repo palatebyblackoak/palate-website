@@ -2170,3 +2170,24 @@
     @media(max-width:960px){ .client-logo-box[style*="--w"] { width:calc(var(--w) * .78); height:calc(var(--h) * .78); } }
     @media(max-width:600px){ .client-logo-box[style*="--w"] { width:calc(var(--w) * .66); height:calc(var(--h) * .66); } }
     .tst-logos img[style] { max-width:none; max-height:none; margin:0; object-fit:contain; }
+
+    /* VSL cover: hook line, sticker and a spinning "press play" ring, shown until the video starts */
+    .vsl-cover { position:absolute; inset:0; z-index:1; pointer-events:none; padding:1.1rem 1.1rem;
+      display:flex; flex-direction:column; align-items:flex-start; gap:.6rem;
+      background:linear-gradient(180deg, rgba(10,10,14,.78) 0%, rgba(10,10,14,.35) 30%, rgba(10,10,14,0) 46%);
+      transition:opacity .45s var(--ease); }
+    .vsl-embed.is-playing .vsl-cover { opacity:0; }
+    .vsl-sticker { background:var(--blue); color:var(--cream); font-size:.62rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+      padding:.5rem .8rem; border-radius:999px; transform:rotate(-3deg); box-shadow:0 8px 20px -8px rgba(31,46,255,.7); }
+    .vsl-hook { margin:0; font-family:var(--serif); color:var(--cream); font-size:clamp(1.55rem, 7vw, 1.95rem); line-height:1; letter-spacing:-.02em;
+      text-shadow:0 2px 18px rgba(0,0,0,.35); text-wrap:balance; }
+    .vsl-hook em { font-style:italic; display:block; }
+    .vsl-ring { position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; pointer-events:none;
+      overflow:visible; animation:vslSpin 16s linear infinite; }
+    .vsl-ring text { fill:var(--cream); font-size:13.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; font-family:var(--sans); }
+    @keyframes vslSpin { to { transform:rotate(360deg); } }
+    .vsl-play::before { display:none; }
+    .vsl-play { width:80px; height:80px; margin:-40px 0 0 -40px; top:51%; }
+    .vsl-play:hover .vsl-ring { animation-duration:6s; }
+    @media(prefers-reduced-motion: reduce){ .vsl-ring { animation:none; } }
+    .vsl-ring { top:51%; }
