@@ -60,6 +60,13 @@ for part in parts:
         lead = raw[:len(raw) - len(raw.lstrip())]; trail = raw[len(raw.rstrip()):]
         return lead + esc_text(t) + trail + "<"
     part = re.sub(r"^([^<>]+)<", lead_sub, part)
+    # text sitting right before an <svg> icon (e.g. "Back to top" + arrow icon)
+    def tail_sub(m):
+        raw = m.group(1); t = tr(raw) if raw.strip() else None
+        if t is None: return m.group(0)
+        lead = raw[:len(raw) - len(raw.lstrip())]; trail = raw[len(raw.rstrip()):]
+        return ">" + lead + esc_text(t) + trail
+    part = re.sub(r">([^<>]+)$", tail_sub, part)
     # translatable attributes
     def attr_sub(m):
         name, q, val = m.group(1), m.group(2), m.group(3)

@@ -3,9 +3,9 @@
 const LANG = document.documentElement.lang === "es" ? "es" : "en";
 const T = {
   en: { rev: "Revenue", eng: "Engagement", see: "See how we did it", open: "Open case study", close: "Close",
-        pillars: ["Consulting", "Content", "Creative", "Reach"], full: "Full House ✓" },
+        pillars: ["Consulting", "Content", "Creative", "Reach"], full: "Full House ✓\uFE0E" },
   es: { rev: "Ventas", eng: "Interacción", see: "Mira cómo lo hicimos", open: "Abrir caso de éxito", close: "Cerrar",
-        pillars: ["Consultoría", "Contenido", "Creativo", "Alcance"], full: "Full House ✓" }
+        pillars: ["Consultoría", "Contenido", "Creativo", "Alcance"], full: "Full House ✓\uFE0E" }
 }[LANG];
 
 /* Shared helpers */
