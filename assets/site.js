@@ -89,49 +89,30 @@ const heroSlides = document.querySelectorAll(".hero-slide");
 const loadSlides = () => heroSlides.forEach(img => { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); } });
 if (document.readyState === "complete") loadSlides(); else addEventListener("load", loadSlides);
 if (heroSlides.length > 1) {
-  let hi = 0;
+  let hi = 0, heroOn = true;
+  const heroBox = heroSlides[0].parentElement;
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(heroBox);
   setInterval(() => {
+    if (!heroOn || document.hidden) return;
     heroSlides[hi].classList.remove("is-active");
     hi = (hi + 1) % heroSlides.length;
     heroSlides[hi].classList.add("is-active");
   }, 4800);
 }
 
-/* REELS — hold the download until the section is reached.
-   Observe the section, not each video: they sit in a horizontally
-   scrolling deck whose overflow clips per-element intersection. */
+/* REELS: each video downloads and plays only while it is on screen
+   (preload="none" until then), and pauses once it scrolls or swipes away. */
 (function(){
-  const section = document.getElementById('media');
   const reels = document.querySelectorAll('video[data-reel]');
-  if (!section || !reels.length) return;
-  let loaded = false;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        if (!loaded) {
-          loaded = true;
-          reels.forEach(v => { v.preload = 'auto'; v.load(); });
-        }
-        reels.forEach(v => v.play().catch(() => {}));
-      } else {
-        reels.forEach(v => v.pause());
-      }
-    });
-  }, { rootMargin: '300px 0px' });
-  io.observe(section);
-
-  // Fallback: if the observer never reports, load on first scroll near the section.
-  function nearby() {
-    const r = section.getBoundingClientRect();
-    return r.top < innerHeight + 300 && r.bottom > -300;
-  }
-  function onScroll() {
-    if (!nearby()) return;
-    if (!loaded) { loaded = true; reels.forEach(v => { v.preload = 'auto'; v.load(); }); }
-    reels.forEach(v => v.play().catch(() => {}));
-    removeEventListener('scroll', onScroll);
-  }
-  addEventListener('scroll', onScroll, { passive: true });
+  if (!reels.length) return;
+  if (!('IntersectionObserver' in window)) { reels.forEach(v => { v.preload = 'metadata'; }); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.paused) v.play().catch(() => {}); }
+    else if (!v.paused) v.pause();
+  }), { threshold: 0.25 });
+  reels.forEach(v => io.observe(v));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(v => v.pause()); });
 })();
 
 /* CASE STUDIES — accordion: one open at a time, charts replay on open */
@@ -636,23 +617,6 @@ if (heroSlides.length > 1) {
   addEventListener('resize', () => { placePill(); document.querySelectorAll('#media .deck').forEach(track); });
   addEventListener('load', () => document.querySelectorAll('#media .deck').forEach(track));
   if (document.fonts) document.fonts.ready.then(placePill);
-})();
-
-/* MEDIA — pause off-screen videos to save bandwidth/CPU */
-(function(){
-  const videos = document.querySelectorAll('#media .deck-video-item video');
-  if (!videos.length || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) {
-        if (v.paused) v.play().catch(() => {});
-      } else if (!v.paused) {
-        v.pause();
-      }
-    });
-  }, { threshold: 0.25 });
-  videos.forEach(v => io.observe(v));
 })();
 
 /* FULL HOUSE MAP — start each arrow on its pill's outline, end on the inner orbit */

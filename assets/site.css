@@ -736,17 +736,6 @@
     .abt-lede { font-size:1.02rem; color:rgba(var(--fg-rgb),0.72); line-height:1.75;
       margin:0 0 2.75rem; }
     .abt-lede strong { color:var(--fg); font-weight:600; }
-    .abt-pillars { list-style:none; padding:0; margin:0 0 2.5rem;
-      border-top:1px solid var(--border); }
-    .abt-pillar { display:grid; grid-template-columns:2rem 1fr; gap:1rem;
-      padding:1.7rem 0; border-bottom:1px solid var(--border); align-items:baseline; }
-    .abt-pillar-n { font-size:0.78rem; letter-spacing:0.02em;
-      color:var(--accent-text); font-weight:800; font-variant-numeric:tabular-nums; }
-    .abt-pillar-body { display:flex; flex-direction:column; gap:0.35rem; }
-    .abt-pillar-t { font-size:1.18rem; letter-spacing:-0.01em; color:rgba(var(--fg-rgb),0.94);
-      font-weight:600; line-height:1.4; }
-    .abt-pillar-d { font-size:0.98rem; color:rgba(var(--fg-rgb),0.58);
-      font-weight:400; line-height:1.55; }
     .abt-closer { font-family:var(--serif); font-style:italic; font-weight:400;
       font-size:clamp(1.2rem, 2.2vw, 1.55rem); color:var(--fg);
       line-height:1.4; letter-spacing:-0.005em; margin:0; }
@@ -774,20 +763,6 @@
     @keyframes abtCardIn { to { opacity:1; transform:none; } }
     @keyframes abtFloat { 0%,100% { opacity:1; transform:translateY(0); } 50% { opacity:1; transform:translateY(-6px); } }
 
-    .abt-pillar { transition:padding-left .45s var(--ease); position:relative; }
-    .abt-pillar::before { content:''; position:absolute; left:0; top:-1px; height:1px; width:0; background:var(--accent);
-      transition:width .6s var(--ease); }
-    .abt-pillar:hover::before { width:100%; }
-    .abt-pillar:hover .abt-pillar-n { color:var(--fg); }
-    .abt-proof { margin-top:0.35rem; font-size:0.86rem; font-weight:600; color:var(--accent-text); }
-    .abt-proof span { display:inline-block; margin-right:0.2rem; }
-    .abt-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.7rem; }
-    .abt-tags span { font-size:0.64rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;
-      padding:0.38rem 0.7rem; border-radius:999px; border:1px solid var(--border); color:rgba(var(--fg-rgb),0.7);
-      background:rgba(255,255,255,0.45); transition:border-color .3s, color .3s, background .3s; }
-    .abt-pillar:hover .abt-tags span { border-color:rgba(var(--accent-rgb),0.35); color:var(--fg); background:#fff; }
-    .abt-pillars { margin-bottom:2rem; }
-    .abt-pillar { padding:1.4rem 0; }
     .abt-title { margin-bottom:2rem; }
     @media (prefers-reduced-motion: reduce) {
       .abt-media img, .abt-media.on .abt-card { animation:none; }
@@ -799,8 +774,6 @@
       .abt-card span { font-size:0.7rem; }
       .abt-card small { font-size:0.54rem; }
       .abt-card-1 { top:6%; left:5%; } .abt-card-2 { top:40%; right:4%; } .abt-card-3 { bottom:6%; left:7%; }
-      .abt-tags span { font-size:0.58rem; padding:0.32rem 0.6rem; }
-      .abt-proof { font-size:0.8rem; }
     }
 
     /* desktop: the photo and the text share one frame, top edge to bottom edge */
@@ -817,10 +790,6 @@
     @media(max-width:520px){
       .abt-media { aspect-ratio:4/5; max-height:56vh; }
       .abt-lede { font-size:0.98rem; margin-bottom:2.25rem; }
-      .abt-pillar { grid-template-columns:1.75rem 1fr; gap:0.75rem; padding:1.3rem 0; }
-      .abt-pillar-body { gap:0.28rem; }
-      .abt-pillar-t { font-size:1.06rem; }
-      .abt-pillar-d { font-size:0.9rem; line-height:1.5; }
       .abt-closer { font-size:clamp(1.05rem, 4.4vw, 1.3rem); line-height:1.45; }
     }
 
@@ -1806,7 +1775,6 @@
 
 
     /* ===== Our Practice: the guest funnel (all sizes) ===== */
-    #about .abt-pillars { display:none !important; }
     @media (max-width:640px){
       #about .abt-media { display:none !important; }
       #about { gap:0 !important; }
