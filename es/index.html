@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=2a263d1f" />
+  <link rel="stylesheet" href="../assets/site.css?v=82deed9c" />
     <link rel="icon" type="image/png" href="../media/Brand/favicon.png">
     <link rel="apple-touch-icon" href="../media/Brand/apple-touch-icon.png">
 <!-- Meta Pixel Code -->
@@ -1090,50 +1090,72 @@ src="https://www.facebook.com/tr?id=1189198843238803&ev=PageView&noscript=1"
 <section id="faq">
   <div class="faq-wrap rv">
     <h2 class="tst-title faq-title">Buenas preguntas. Respuestas directas.</h2>
+    <p class="faq-sub">Pregúntanos lo que quieras. Esto es lo que más nos preguntan los dueños.</p>
+    <div class="faq-tools">
+      <label class="faq-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="faqSearch" placeholder="Busca, por ejemplo cobro o contrato" aria-label="Buscar en las preguntas" autocomplete="off">
+      </label>
+      <div class="faq-chips" aria-label="Temas populares">
+        <button type="button" class="faq-chip" data-tag="start">Cómo empezamos</button>
+        <button type="button" class="faq-chip" data-tag="billing">Cobro</button>
+        <button type="button" class="faq-chip" data-tag="contract">Contrato</button>
+        <button type="button" class="faq-chip" data-tag="included">Qué incluye</button>
+      </div>
+    </div>
     <div class="faq-list">
-      <details class="faq-item">
+      <details class="faq-item" data-tags="who area valley">
         <summary>¿Con quién trabajan?<span class="faq-mark" aria-hidden="true"></span></summary>
         <p>Restaurantes independientes de servicio completo, donde importan tanto la comida como el lugar. Hoy trabajamos con restaurantes, bares y lounges en todo el Valle del Río Grande: McAllen, Edinburg, Mission, Pharr y Weslaco. ¿Estás fuera del Valle del Río Grande? Escríbenos de todos modos. Estamos abiertos a crecer y nos encantaría conocer tu lugar.</p>
       </details>
-      <details class="faq-item">
-        <summary>¿Qué hace una agencia de marketing para restaurantes?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>Todo lo que trae clientes a tu puerta. Con Palate eso significa estrategia, producción de contenido (fotografía, video corto y diseño gráfico), manejo de redes sociales, anuncios de Meta y Google, diseño web y consultoría. Un equipo, un programa, para que no tengas que manejar a cinco freelancers.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo puedo aumentar las ventas de mi restaurante?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>Dale a la gente una razón para venir en las noches que lo necesitan. Mejora una oferta que ya tienes, dale un tema a la noche para que se sienta como evento y ponle anuncios pagados de 24 a 36 horas antes de abrir. Así Sip n' Tell convirtió un Martes de Tacos lento en 3.4 veces las ventas, y los brunches temáticos de LUMA se agotaron con 4.5 veces las ventas de un domingo normal. Publica a diario para que cada cliente nuevo encuentre una página con vida. <a href="/how-to-increase-restaurant-sales/">Lee la guía completa (en inglés) →</a></p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Funcionan los anuncios de Facebook e Instagram para restaurantes?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>Sí, cuando cada anuncio apunta a una sola acción clara. En su primer mes de anuncios en Meta, LUMA recibió más de 80 reservaciones directo de la campaña por OpenTable. Smokin' Moon BBQ ganó más de 5,100 seguidores en una campaña pagada de 30 días.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Con qué restaurantes han trabajado?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>Santa Fe Steakhouse &amp; Cantina, LUMA Cocktail Lounge, Sip n' Tell, El Taco Mañanero, Howling Rabbits Beerworks, Smokin' Moon BBQ &amp; Beer Garden, The Quarter, Kiss &amp; Fly, The Fifth Cocktail Lounge, University Draft House, The Wings Stadium, McAllen Country Club, Monzi Social Events Center y más.</p>
-      </details>
-      <details class="faq-item">
+      <details class="faq-item" data-tags="included">
         <summary>¿Qué incluye?<span class="faq-mark" aria-hidden="true"></span></summary>
         <p>Todo, cada mes. El Programa Full House incluye estrategia, hasta 30 posts en Facebook, Instagram y TikTok, diseño gráfico, fotografía, video corto, un día de producción al mes, anuncios de Meta y Google, manejo de comunidad, tu Perfil de Empresa en Google y un reporte cada lunes. Además te quedas con el playbook: nuestros procesos, guiones y plantillas, listos para compartir con tu personal. ¿Necesitas un sitio web nuevo o días de producción extra? Los agregamos y te los cotizamos en tu sesión.</p>
       </details>
-      <details class="faq-item">
-        <summary>¿Qué tan rápido empezamos?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>Rápido. En cuanto digas que sí, agendamos tu sesión de inicio en 24 a 48 horas. Ahí conocemos tu restaurante. Tu primer contenido y tus anuncios pueden estar activos en tan solo siete días.</p>
+      <details class="faq-item" data-tags="start onboarding">
+        <summary>¿Qué pasa cuando digo que sí?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <div class="faq-a">
+          <ol class="faq-steps">
+            <li><b>En 24 a 48 horas</b><span>Tu sesión de inicio. Conocemos tu restaurante, tus metas y tu calendario.</span></li>
+            <li><b>Tu primera semana</b><span>Nos conectamos a tus páginas y tu cuenta de anuncios, planeamos tu primer mes y agendamos tu día de producción.</span></li>
+            <li><b>Desde el día siete</b><span>Sale tu primer contenido y tus anuncios. El cobro empieza ese día y después es semanal.</span></li>
+            <li><b>Cada semana después</b><span>Cada lunes recibes un reporte, y cada mes nos sentamos a planear lo que sigue.</span></li>
+          </ol>
+        </div>
       </details>
-      <details class="faq-item">
-        <summary>¿Cuándo empiezo a pagar?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>No hasta que tu trabajo esté publicado. El cobro empieza el día que salen tu primer post y tu primer anuncio. A partir de ahí, el cobro es semanal. Antes de eso, no pagas nada.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Hay contrato?<span class="faq-mark" aria-hidden="true"></span></summary>
-        <p>Es mes a mes, sin cuota de inicio. Si algún día quieres parar, solo avísanos con 30 días. Tu cuenta de anuncios, tu contenido y tu lista de clientes se quedan contigo. Algunos de nuestros clientes llevan cuatro años con nosotros.</p>
-      </details>
-      <details class="faq-item">
+      <details class="faq-item" data-tags="cost billing">
         <summary>¿Cuánto cuesta el marketing para restaurantes?<span class="faq-mark" aria-hidden="true"></span></summary>
         <p>Una sola tarifa cubre todo el Programa Full House, con cobro semanal y sin cuota de inicio. Planeamos, grabamos el contenido, editamos, publicamos en Facebook, Instagram y TikTok, manejamos los anuncios y tu Perfil de Empresa en Google. Preferimos explicártelo en persona que poner un número en una página. <a href="/book/" target="_blank">Agenda una sesión de 45 minutos →</a></p>
       </details>
+      <details class="faq-item" data-tags="contract">
+        <summary>¿Hay contrato?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <p>Es mes a mes, sin cuota de inicio. Si algún día quieres parar, solo avísanos con 30 días. Tu cuenta de anuncios, tu contenido y tu lista de clientes se quedan contigo. Algunos de nuestros clientes llevan cuatro años con nosotros.</p>
+      </details>
+      <details class="faq-item" data-tags="billing">
+        <summary>¿Cuándo empiezo a pagar?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <p>No hasta que tu trabajo esté publicado. El cobro empieza el día que salen tu primer post y tu primer anuncio. A partir de ahí, el cobro es semanal. Antes de eso, no pagas nada.</p>
+      </details>
+      <details class="faq-item faq-extra">
+        <summary>¿Qué hace una agencia de marketing para restaurantes?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <p>Todo lo que trae clientes a tu puerta. Con Palate eso significa estrategia, producción de contenido (fotografía, video corto y diseño gráfico), manejo de redes sociales, anuncios de Meta y Google, diseño web y consultoría. Un equipo, un programa, para que no tengas que manejar a cinco freelancers.</p>
+      </details>
+      <details class="faq-item faq-extra">
+        <summary>¿Cómo puedo aumentar las ventas de mi restaurante?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <p>Dale a la gente una razón para venir en las noches que lo necesitan. Mejora una oferta que ya tienes, dale un tema a la noche para que se sienta como evento y ponle anuncios pagados de 24 a 36 horas antes de abrir. Así Sip n' Tell convirtió un Martes de Tacos lento en 3.4 veces las ventas, y los brunches temáticos de LUMA se agotaron con 4.5 veces las ventas de un domingo normal. Publica a diario para que cada cliente nuevo encuentre una página con vida. <a href="/how-to-increase-restaurant-sales/">Lee la guía completa (en inglés) →</a></p>
+      </details>
+      <details class="faq-item faq-extra">
+        <summary>¿Funcionan los anuncios de Facebook e Instagram para restaurantes?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <p>Sí, cuando cada anuncio apunta a una sola acción clara. En su primer mes de anuncios en Meta, LUMA recibió más de 80 reservaciones directo de la campaña por OpenTable. Smokin' Moon BBQ ganó más de 5,100 seguidores en una campaña pagada de 30 días.</p>
+      </details>
+      <details class="faq-item faq-extra">
+        <summary>¿Con qué restaurantes han trabajado?<span class="faq-mark" aria-hidden="true"></span></summary>
+        <p>Santa Fe Steakhouse &amp; Cantina, LUMA Cocktail Lounge, Sip n' Tell, El Taco Mañanero, Howling Rabbits Beerworks, Smokin' Moon BBQ &amp; Beer Garden, The Quarter, Kiss &amp; Fly, The Fifth Cocktail Lounge, University Draft House, The Wings Stadium, McAllen Country Club, Monzi Social Events Center y más.</p>
+      </details>
+      <p class="faq-empty" hidden>Aún no hay resultados. <a href="/book/" target="_blank">Pregúntanos en una sesión rápida →</a></p>
     </div>
+    <button type="button" class="faq-more" id="faqMore" hidden>Ver las 10 preguntas</button>
   </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Con quién trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Restaurantes independientes de servicio completo, donde importan tanto la comida como el lugar. Hoy trabajamos con restaurantes, bares y lounges en todo el Valle del Río Grande: McAllen, Edinburg, Mission, Pharr y Weslaco. ¿Estás fuera del Valle del Río Grande? Escríbenos de todos modos. Estamos abiertos a crecer y nos encantaría conocer tu lugar."}}, {"@type": "Question", "name": "¿Qué hace una agencia de marketing para restaurantes?", "acceptedAnswer": {"@type": "Answer", "text": "Todo lo que trae clientes a tu puerta. Con Palate eso significa estrategia, producción de contenido (fotografía, video corto y diseño gráfico), manejo de redes sociales, anuncios de Meta y Google, diseño web y consultoría. Un equipo, un programa, para que no tengas que manejar a cinco freelancers."}}, {"@type": "Question", "name": "¿Cómo puedo aumentar las ventas de mi restaurante?", "acceptedAnswer": {"@type": "Answer", "text": "Dale a la gente una razón para venir en las noches que lo necesitan. Mejora una oferta que ya tienes, dale un tema a la noche para que se sienta como evento y ponle anuncios pagados de 24 a 36 horas antes de abrir. Así Sip n' Tell convirtió un Martes de Tacos lento en 3.4 veces las ventas, y los brunches temáticos de LUMA se agotaron con 4.5 veces las ventas de un domingo normal. Publica a diario para que cada cliente nuevo encuentre una página con vida. Lee la guía completa (en inglés) →"}}, {"@type": "Question", "name": "¿Funcionan los anuncios de Facebook e Instagram para restaurantes?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, cuando cada anuncio apunta a una sola acción clara. En su primer mes de anuncios en Meta, LUMA recibió más de 80 reservaciones directo de la campaña por OpenTable. Smokin' Moon BBQ ganó más de 5,100 seguidores en una campaña pagada de 30 días."}}, {"@type": "Question", "name": "¿Con qué restaurantes han trabajado?", "acceptedAnswer": {"@type": "Answer", "text": "Santa Fe Steakhouse & Cantina, LUMA Cocktail Lounge, Sip n' Tell, El Taco Mañanero, Howling Rabbits Beerworks, Smokin' Moon BBQ & Beer Garden, The Quarter, Kiss & Fly, The Fifth Cocktail Lounge, University Draft House, The Wings Stadium, McAllen Country Club, Monzi Social Events Center y más."}}, {"@type": "Question", "name": "¿Qué incluye?", "acceptedAnswer": {"@type": "Answer", "text": "Todo, cada mes. El Programa Full House incluye estrategia, hasta 30 posts en Facebook, Instagram y TikTok, diseño gráfico, fotografía, video corto, un día de producción al mes, anuncios de Meta y Google, manejo de comunidad, tu Perfil de Empresa en Google y un reporte cada lunes. Además te quedas con el playbook: nuestros procesos, guiones y plantillas, listos para compartir con tu personal. ¿Necesitas un sitio web nuevo o días de producción extra? Los agregamos y te los cotizamos en tu sesión."}}, {"@type": "Question", "name": "¿Qué tan rápido empezamos?", "acceptedAnswer": {"@type": "Answer", "text": "Rápido. En cuanto digas que sí, agendamos tu sesión de inicio en 24 a 48 horas. Ahí conocemos tu restaurante. Tu primer contenido y tus anuncios pueden estar activos en tan solo siete días."}}, {"@type": "Question", "name": "¿Cuándo empiezo a pagar?", "acceptedAnswer": {"@type": "Answer", "text": "No hasta que tu trabajo esté publicado. El cobro empieza el día que salen tu primer post y tu primer anuncio. A partir de ahí, el cobro es semanal. Antes de eso, no pagas nada."}}, {"@type": "Question", "name": "¿Hay contrato?", "acceptedAnswer": {"@type": "Answer", "text": "Es mes a mes, sin cuota de inicio. Si algún día quieres parar, solo avísanos con 30 días. Tu cuenta de anuncios, tu contenido y tu lista de clientes se quedan contigo. Algunos de nuestros clientes llevan cuatro años con nosotros."}}, {"@type": "Question", "name": "¿Cuánto cuesta el marketing para restaurantes?", "acceptedAnswer": {"@type": "Answer", "text": "Una sola tarifa cubre todo el Programa Full House, con cobro semanal y sin cuota de inicio. Planeamos, grabamos el contenido, editamos, publicamos en Facebook, Instagram y TikTok, manejamos los anuncios y tu Perfil de Empresa en Google. Preferimos explicártelo en persona que poner un número en una página. Agenda una sesión de 45 minutos →"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Con quién trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Restaurantes independientes de servicio completo, donde importan tanto la comida como el lugar. Hoy trabajamos con restaurantes, bares y lounges en todo el Valle del Río Grande: McAllen, Edinburg, Mission, Pharr y Weslaco. ¿Estás fuera del Valle del Río Grande? Escríbenos de todos modos. Estamos abiertos a crecer y nos encantaría conocer tu lugar."}}, {"@type": "Question", "name": "¿Qué incluye?", "acceptedAnswer": {"@type": "Answer", "text": "Todo, cada mes. El Programa Full House incluye estrategia, hasta 30 posts en Facebook, Instagram y TikTok, diseño gráfico, fotografía, video corto, un día de producción al mes, anuncios de Meta y Google, manejo de comunidad, tu Perfil de Empresa en Google y un reporte cada lunes. Además te quedas con el playbook: nuestros procesos, guiones y plantillas, listos para compartir con tu personal. ¿Necesitas un sitio web nuevo o días de producción extra? Los agregamos y te los cotizamos en tu sesión."}}, {"@type": "Question", "name": "¿Qué pasa cuando digo que sí?", "acceptedAnswer": {"@type": "Answer", "text": "En 24 a 48 horas: Tu sesión de inicio. Conocemos tu restaurante, tus metas y tu calendario.  Tu primera semana: Nos conectamos a tus páginas y tu cuenta de anuncios, planeamos tu primer mes y agendamos tu día de producción.  Desde el día siete: Sale tu primer contenido y tus anuncios. El cobro empieza ese día y después es semanal.  Cada semana después: Cada lunes recibes un reporte, y cada mes nos sentamos a planear lo que sigue."}}, {"@type": "Question", "name": "¿Cuánto cuesta el marketing para restaurantes?", "acceptedAnswer": {"@type": "Answer", "text": "Una sola tarifa cubre todo el Programa Full House, con cobro semanal y sin cuota de inicio. Planeamos, grabamos el contenido, editamos, publicamos en Facebook, Instagram y TikTok, manejamos los anuncios y tu Perfil de Empresa en Google. Preferimos explicártelo en persona que poner un número en una página. Agenda una sesión de 45 minutos →"}}, {"@type": "Question", "name": "¿Hay contrato?", "acceptedAnswer": {"@type": "Answer", "text": "Es mes a mes, sin cuota de inicio. Si algún día quieres parar, solo avísanos con 30 días. Tu cuenta de anuncios, tu contenido y tu lista de clientes se quedan contigo. Algunos de nuestros clientes llevan cuatro años con nosotros."}}, {"@type": "Question", "name": "¿Cuándo empiezo a pagar?", "acceptedAnswer": {"@type": "Answer", "text": "No hasta que tu trabajo esté publicado. El cobro empieza el día que salen tu primer post y tu primer anuncio. A partir de ahí, el cobro es semanal. Antes de eso, no pagas nada."}}, {"@type": "Question", "name": "¿Qué hace una agencia de marketing para restaurantes?", "acceptedAnswer": {"@type": "Answer", "text": "Todo lo que trae clientes a tu puerta. Con Palate eso significa estrategia, producción de contenido (fotografía, video corto y diseño gráfico), manejo de redes sociales, anuncios de Meta y Google, diseño web y consultoría. Un equipo, un programa, para que no tengas que manejar a cinco freelancers."}}, {"@type": "Question", "name": "¿Cómo puedo aumentar las ventas de mi restaurante?", "acceptedAnswer": {"@type": "Answer", "text": "Dale a la gente una razón para venir en las noches que lo necesitan. Mejora una oferta que ya tienes, dale un tema a la noche para que se sienta como evento y ponle anuncios pagados de 24 a 36 horas antes de abrir. Así Sip n' Tell convirtió un Martes de Tacos lento en 3.4 veces las ventas, y los brunches temáticos de LUMA se agotaron con 4.5 veces las ventas de un domingo normal. Publica a diario para que cada cliente nuevo encuentre una página con vida. Lee la guía completa (en inglés) →"}}, {"@type": "Question", "name": "¿Funcionan los anuncios de Facebook e Instagram para restaurantes?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, cuando cada anuncio apunta a una sola acción clara. En su primer mes de anuncios en Meta, LUMA recibió más de 80 reservaciones directo de la campaña por OpenTable. Smokin' Moon BBQ ganó más de 5,100 seguidores en una campaña pagada de 30 días."}}, {"@type": "Question", "name": "¿Con qué restaurantes han trabajado?", "acceptedAnswer": {"@type": "Answer", "text": "Santa Fe Steakhouse & Cantina, LUMA Cocktail Lounge, Sip n' Tell, El Taco Mañanero, Howling Rabbits Beerworks, Smokin' Moon BBQ & Beer Garden, The Quarter, Kiss & Fly, The Fifth Cocktail Lounge, University Draft House, The Wings Stadium, McAllen Country Club, Monzi Social Events Center y más."}}]}</script>
 </section>
 
 <section id="closing" class="on-blue">
@@ -1195,6 +1217,6 @@ src="https://www.facebook.com/tr?id=1189198843238803&ev=PageView&noscript=1"
 
 <div id="scrollbar" aria-hidden="true"></div>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../assets/site.js?v=1566b0da" defer></script>
+<script src="../assets/site.js?v=3cdcc78d" defer></script>
 </body>
 </html>

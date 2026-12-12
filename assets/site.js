@@ -757,3 +757,44 @@ if (heroSlides.length > 1) {
   addEventListener("hashchange", () => { if (location.hash === "#join") openIt(); });
   document.querySelectorAll('a[href="#join"]').forEach(a => a.addEventListener("click", openIt));
 })();
+
+/* FAQ: search and topic chips filter the list; the long tail sits behind "See all" */
+(function(){
+  const list = document.querySelector("#faq .faq-list");
+  const input = document.getElementById("faqSearch");
+  const more = document.getElementById("faqMore");
+  if (!list || !input) return;
+  const items = Array.from(list.querySelectorAll(".faq-item"));
+  const empty = list.querySelector(".faq-empty");
+  const chips = Array.from(document.querySelectorAll("#faq .faq-chip"));
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const text = items.map(i => norm(i.textContent + " " + (i.dataset.tags || "")));
+  let expanded = false, tag = "";
+  if (more && items.some(i => i.classList.contains("faq-extra"))) { list.classList.add("is-collapsed"); more.hidden = false; }
+  function apply(){
+    const q = norm(input.value.trim());
+    const words = q.split(/\s+/).filter(Boolean);
+    const filtering = !!(tag || words.length);
+    let shown = 0;
+    items.forEach((it, i) => {
+      const ok = !filtering || (tag ? (it.dataset.tags || "").split(" ").includes(tag) : words.every(w => text[i].includes(w)));
+      it.hidden = !ok; if (ok) shown++;
+    });
+    list.classList.toggle("is-collapsed", !filtering && !expanded);
+    if (more) more.hidden = filtering || expanded;
+    if (empty) empty.hidden = !filtering || shown > 0;
+    const vis = items.filter(i => !i.hidden);
+    if (filtering && vis.length === 1) vis[0].open = true;
+  }
+  input.addEventListener("input", () => { tag = ""; chips.forEach(c => c.classList.remove("on")); apply(); });
+  chips.forEach(c => c.addEventListener("click", () => {
+    const on = !c.classList.contains("on");
+    chips.forEach(x => x.classList.remove("on"));
+    tag = on ? c.dataset.tag : "";
+    if (on) c.classList.add("on");
+    input.value = "";
+    apply();
+  }));
+  if (more) more.addEventListener("click", () => { expanded = true; apply(); });
+})();
+

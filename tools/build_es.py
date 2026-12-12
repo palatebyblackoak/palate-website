@@ -91,7 +91,9 @@ s = s.replace('<a class="lang-en on" href="/" hreflang="en" lang="en">EN</a><a c
               '<a class="lang-en" href="/" hreflang="en" lang="en">EN</a><a class="lang-es on" href="/es/" hreflang="es" lang="es">ES</a>')
 
 # 5. FAQ structured data rebuilt from the translated questions
-faq = re.findall(r'<summary>(.*?)<span class="faq-mark".*?</summary>\s*<p>(.*?)</p>', s, re.S)
+faq = re.findall(r'<summary>(.*?)<span class="faq-mark".*?</summary>(.*?)</details>', s, re.S)
+# step lists read as "Label: text"; then collapse to plain text
+faq = [(q, re.sub(r"\s+", " ", re.sub(r"<b>(.*?)</b>\s*<span>(.*?)</span>", r"\1: \2 ", a, flags=re.S))) for q, a in faq]
 items = [{"@type": "Question", "name": html.unescape(re.sub("<[^>]+>", "", q)).strip(),
           "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub("<[^>]+>", "", a)).strip()}} for q, a in faq]
 ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": items}, ensure_ascii=False)
