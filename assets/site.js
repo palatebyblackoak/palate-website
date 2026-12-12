@@ -747,3 +747,13 @@ if (heroSlides.length > 1) {
 })();
 
 })();
+
+/* CAREERS: links to #join open the dropdown */
+(function(){
+  const d = document.getElementById("join");
+  if (!d) return;
+  const openIt = () => { d.open = true; };
+  if (location.hash === "#join") openIt();
+  addEventListener("hashchange", () => { if (location.hash === "#join") openIt(); });
+  document.querySelectorAll('a[href="#join"]').forEach(a => a.addEventListener("click", openIt));
+})();
